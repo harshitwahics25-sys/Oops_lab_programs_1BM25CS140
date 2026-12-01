@@ -1,0 +1,62 @@
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter student's email address: ");
+        String rawEmail = sc.nextLine();
+
+        String email = rawEmail.trim();
+        System.out.println("\n9. Trimmed email: '" + email + "'");
+
+        System.out.println("1. Length of the email address: " + email.length());
+
+        int atIndex = email.indexOf('@');
+
+        if (atIndex != -1) {
+            String username = email.substring(0, atIndex);
+            System.out.println("2. Username: " + username);
+
+            String domain = email.substring(atIndex + 1);
+            System.out.println("3. Domain name: " + domain);
+            if (domain.equalsIgnoreCase("bmsce.ac.in")) {
+                System.out.println(" -> Verification: Valid institution email (belongs to bmsce.ac.in).");
+            } else {
+                System.out.println(" -> Verification: Does not belong to bmsce.ac.in.");
+            }
+        } else {
+            System.out.println("2 & 3. Invalid email format (missing '@' symbol).");
+        }
+
+        String lowerEmail = email.toLowerCase();
+        System.out.println("4. Lowercase email: " + lowerEmail);
+
+        System.out.print("\nEnter prefix to check (e.g., registration number): ");
+        String prefix = sc.nextLine();
+        if (email.startsWith(prefix)) {
+            System.out.println("5. The email starts with the prefix '" + prefix + "'.");
+        } else {
+            System.out.println("5. The email does NOT start with the prefix '" + prefix + "'.");
+        }
+
+        boolean endsWithValidDomain = email.endsWith("bmsce.ac.in");
+        System.out.println("6. Ends with 'bmsce.ac.in': " + endsWithValidDomain);
+
+        String updatedEmail = email.replace("bmsce.ac.in", "cse.bmsce.ac.in");
+        System.out.println("7. Updated email address: " + updatedEmail);
+
+        System.out.print("\nEnter a character or sequence to search (e.g., cse, 2025): ");
+        String sequence = sc.nextLine();
+        boolean containsSeq = email.contains(sequence);
+        System.out.println("8. Contains '" + sequence + "': " + containsSeq);
+
+        System.out.print("\nEnter a second email address to compare: ");
+        String secondEmail = sc.nextLine().trim();
+        boolean isIdentical = email.equalsIgnoreCase(secondEmail);
+        System.out.println("10. Are both email addresses identical (ignoring case)? " + isIdentical);
+
+        sc.close();
+    }
+}
+
